@@ -117,14 +117,12 @@ jobs:
         TAG="a$(date -u +%Y%m%d%H%M%S)"
         DATE=$(date -u +%m.%d)
         DATED="${DATE}-AX6000-sysupgrade.bin"
-        FIXED="AX6000-sysupgrade.bin"
         cp "$BIN" "$DATED"
-        cp "$BIN" "$FIXED"
-        gh release create "$TAG" "$DATED" "$FIXED" \
+        gh release create "$TAG" "$DATED" \
           --repo "$GITHUB_REPOSITORY" \
           --title "AX6000 固件 $TAG" \
           --notes "自动编译 $(date -u +%Y-%m-%d %H:%M UTC) | 自动保留最近4个"
-        echo "已发布: $TAG / $DATED + $FIXED"
+        echo "已发布: $TAG / $DATED"
 
     - name: 清理旧 Release（保留最近4个）
       env:
