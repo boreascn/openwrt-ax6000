@@ -8,9 +8,11 @@ Xiaomi Redmi Router AX6000（ubootmod）ImmortalWrt 自动编译。
 - 路由器上一条命令下载最新固件到 `/tmp/ax6000-sysupgrade.bin`：
 
 ```sh
-curl -fsSL https://api.github.com/repos/boreascn/openwrt-ax6000/releases/latest \
-  | grep -o 'https://github.com/[^"]*AX6000-sysupgrade.bin' | head -1 \
-  | xargs wget -O /tmp/ax6000-sysupgrade.bin
+cd /tmp
+ASSET=$(curl -fsSL https://api.github.com/repos/boreascn/openwrt-ax6000/releases/latest \
+  | sed -n 's/.*"name": "\([^"]*-AX6000-sysupgrade\.bin\)".*/\1/p' | head -1)
+wget -O ax6000-sysupgrade.bin \
+  "https://github.com/boreascn/openwrt-ax6000/releases/latest/download/$ASSET"
 ```
 
 下载后在 LuCI 网页「系统 → 备份与升级 → 上传固件」选择该文件升级。
